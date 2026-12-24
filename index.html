@@ -326,16 +326,16 @@ footer a { color: var(--cream); }
 
   <form id="inquiry" action="https://formspree.io/f/meakpwdn" method="POST">
     <label for="name">Name / Nombre</label>
-    <input id="name" required autocomplete="name">
+    <input id="name" name="name" required autocomplete="name">
 
     <label for="phone">Phone / Teléfono</label>
-    <input id="phone" type="tel" required autocomplete="tel">
+    <input id="phone" name="phone" type="tel" required autocomplete="tel">
 
     <label for="city">City / Ciudad</label>
-    <input id="city" required>
+    <input id="city" name="city" required>
 
     <label for="category">Category / Categoría</label>
-    <select id="category">
+    <select id="category" name="category">
       <option>Entire estate / Herencia completa</option>
       <option>Clothing / Ropa</option>
       <option>Records / Discos</option>
@@ -345,15 +345,15 @@ footer a { color: var(--cream); }
     </select>
 
     <label for="details">Tell us what you have / Cuéntenos qué tiene</label>
-    <textarea id="details" rows="5" required></textarea>
+    <textarea id="details" name="details" rows="5" required></textarea>
 
-    <p data-en>Attach photographs when your email application opens.</p>
-    <p data-es hidden>Adjunte fotografías cuando se abra su aplicación de correo.</p>
+    <p data-en>Photographs may be emailed separately to laherenciargv@gmail.com.</p>
+<p data-es hidden>Puede enviar fotografías por separado a laherenciargv@gmail.com.</p>
 
-    <button class="btn" type="submit">
-      <span data-en>CONTINUE TO EMAIL</span>
-      <span data-es hidden>CONTINUAR AL CORREO</span>
-    </button>
+<button class="btn" type="submit">
+  <span data-en>REQUEST AN EVALUATION</span>
+  <span data-es hidden>SOLICITAR UNA EVALUACIÓN</span>
+</button>
   </form>
 
   <p style="text-align:center;margin-top:30px;">
@@ -383,27 +383,7 @@ function language(lang) {
   });
 }
 
-document.getElementById('inquiry').addEventListener('submit', function(e) {
-  e.preventDefault();
 
-  const value = id => document.getElementById(id).value;
-
-  const subject = 'La Herencia - New Estate Inquiry';
-  const body = [
-    'Name / Nombre: ' + value('name'),
-    'Phone / Teléfono: ' + value('phone'),
-    'City / Ciudad: ' + value('city'),
-    'Category / Categoría: ' + value('category'),
-    '',
-    'Details / Detalles:',
-    value('details')
-  ].join('\n');
-
-  window.location.href =
-    'mailto:laherenciargv@gmail.com?subject=' +
-    encodeURIComponent(subject) +
-    '&body=' + encodeURIComponent(body);
-});
 </script>
 
 </body>
